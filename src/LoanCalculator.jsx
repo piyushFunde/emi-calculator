@@ -1,5 +1,5 @@
 import React, { useId, useLayoutEffect, useRef, useState } from 'react'
-import { calculateLoan, validate } from './loan.js'
+import { calculateEmi, validate } from './loan.js'
 import './style.css'
 
 const currency = new Intl.NumberFormat('en-IN', {
@@ -18,7 +18,7 @@ export default function LoanCalculator() {
   const months = Math.round(Number(values.tenure) * (unit === 'years' ? 12 : 1))
   let result = null
   if (cleared) result = { monthly: 0, interest: 0, total: 0 }
-  else if (!Object.keys(errors).length) result = calculateLoan(+values.amount, +values.rate, months)
+  else if (!Object.keys(errors).length) result = calculateEmi(+values.amount, +values.rate, months)
   const money = value => result ? currency.format(value) : '—'
   const principalShare = result?.total ? 100 * Number(values.amount) / result.total : 0
   const interestShare = result?.total ? 100 - principalShare : 0

@@ -11,9 +11,17 @@ export function validate({ amount, rate, tenure }, unit) {
   return errors
 }
 
-export function calculateLoan(principal, annualRate, months) {
+export function calculateEmi(principal, annualRate, months) {
+  if (!Number.isFinite(principal) || principal <= 0 || principal > 1e10)
+    throw new RangeError('Principal must be positive and at most ₹1,000 crore.')
+  if (!Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100)
+    throw new RangeError('Annual rate must be between 0 and 100 percent.')
+  if (!Number.isInteger(months) || months < 1 || months > 600)
+    throw new RangeError('Tenure must be 1–600 whole months.')
   const rate = annualRate / 1200
   const monthly = rate ? principal * (rate / -Math.expm1(-months * Math.log1p(rate))) : principal / months
   const interest = rate ? Math.max(0, monthly * months - principal) : 0
   return { monthly, interest, total: principal + interest }
 }
+
+export { calculateEmi as calculateLoan }
