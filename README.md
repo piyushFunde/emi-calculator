@@ -31,4 +31,3 @@ The loan has a fixed nominal annual rate. Interest accrues monthly on the remain
 
 **EMI = P × r / (1 − (1 + r)⁻ⁿ)**, where P is the principal in rupees, r is the annual percentage divided by 1200, and n is the number of monthly payments. At 0% interest, EMI = P / n. Total interest = EMI × n − P. Only displayed amounts are rounded to paise.
 
-For ₹5,00,000 at 9% over 60 months, the monthly EMI is ₹10,379.18 and total interest is ₹1,22,750.66. The unit tests check this example, zero and near-zero rates, single-payment loans and invalid inputs against the same `calculateEmi` function used by the interface.
