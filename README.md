@@ -26,6 +26,8 @@ Open the local address printed by Vite. Run `npm test` for the calculation and v
 Copy the `src/LoanCalculator.jsx`, `src/loan.js` and `src/style.css` files into a React project. Import the default `LoanCalculator` export and render `<LoanCalculator />`.
 
 ## Formula and assumptions
+For ₹5,00,000 at 9% over 60 months, the monthly EMI is ₹10,379.18 and total interest is ₹1,22,750.66. The unit tests check this example, zero and near-zero rates, single-payment loans and invalid inputs against the same `calculateEmi` function used by the interface.
+
 
 The loan has a fixed nominal annual rate. Interest accrues monthly on the remaining principal, with equal payments at the end of each month. The estimate excludes fees, taxes and prepayments.
 
